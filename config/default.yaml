@@ -1,0 +1,79 @@
+# 系统全局配置
+
+# Agent配置
+agents:
+  # Claude架构师配置
+  claude:
+    model: "claude-3-opus-20240229"
+    api_key: "${CLAUDE_API_KEY}"
+    max_tokens: 4000
+    temperature: 0.1
+
+  # DeepSeek执行者配置
+  deepseek:
+    model: "deepseek-chat"
+    api_key: "${DEEPSEEK_API_KEY}"
+    base_url: "https://api.deepseek.com/v1"
+    max_tokens: 2000
+    temperature: 0.2
+
+  # Roo Code审计员配置
+  roo:
+    enabled: true
+    api_key: "${ROO_API_KEY}"
+    port: 3000
+
+  # GLM分析师配置
+  glm:
+    model: "glm-4"
+    api_key: "${GLM_API_KEY}"
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    max_tokens: 3000
+
+# 系统配置
+system:
+  # 工作目录
+  working_directory: "./src"
+
+  # 临时文件目录
+  temp_directory: "./temp"
+
+  # 测试配置
+  testing:
+    framework: "pytest"  # pytest 或 jest
+    coverage_threshold: 80  # 覆盖率阈值
+    max_retries: 3  # 最大重试次数
+
+  # Git配置
+  git:
+    auto_commit: true
+    commit_prefix: "[refactor]"
+    branch_prefix: "feature/refactor-"
+
+  # CI/CD集成
+  cicd:
+    enabled: false
+    github_action: "multi-agent-refactor"
+    gitlab_runner: "multi-agent-refactor-runner"
+
+  # 日志配置
+  logging:
+    level: "info"  # debug, info, warn, error
+    file: "logs/system.log"
+    console: true
+
+# 忽略的文件和目录
+ignore:
+  patterns:
+    - "node_modules"
+    - ".git"
+    - "__pycache__"
+    - "*.pyc"
+    - "dist"
+    - "build"
+    - "coverage"
+    - ".env"
+
+  # 特殊文件类型
+  file_extensions:
+    exclude: [".log", ".tmp", ".bak", ".swp"]
